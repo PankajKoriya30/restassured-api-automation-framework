@@ -1,6 +1,6 @@
 package com.learn.api.payload;
 
-public class BookingResponse {
+public class CreateBookingResponse {
 
     private int bookingid;
     private Booking booking;

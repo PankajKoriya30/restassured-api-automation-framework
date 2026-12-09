@@ -2,7 +2,7 @@ package com.learn.api.payload;
 
 public class BookingRequestPayloadUsingPOJO {
 
-    public static Booking createBookingRequestPayload(){
+    public static Booking bookingRequestPayload(){
         BookingDates bookingDates = new BookingDates("2026-01-01", "2026-01-10");
 
         Booking booking = new Booking(
@@ -11,7 +11,7 @@ public class BookingRequestPayloadUsingPOJO {
                 1500,
                 true,
                 bookingDates,
-                "Breakfast");
+                "BreakfastUpdated");
 
         return booking;
     }

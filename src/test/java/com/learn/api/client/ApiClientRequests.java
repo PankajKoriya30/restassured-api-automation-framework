@@ -33,9 +33,11 @@ public class ApiClientRequests {
     //Put Request
     public static Response put(RequestSpecification requestSpecification,
                                Object requestBody,
-                               String endpoint) {
+                               String endpoint,
+                               String authToken) {
         return RestAssured.given()
                 .spec(requestSpecification)
+                .header("Cookie", "token=" + authToken)
                 .body(requestBody)
                 .when()
                 .put(endpoint);

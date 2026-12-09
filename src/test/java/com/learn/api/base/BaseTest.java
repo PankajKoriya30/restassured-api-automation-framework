@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class BaseTest {
 
-    protected RequestSpecification requestSpecification;
+    protected static RequestSpecification requestSpecification;
 
     @BeforeClass
     public void setup() throws IOException {

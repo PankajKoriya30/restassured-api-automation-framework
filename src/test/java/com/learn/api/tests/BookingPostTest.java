@@ -5,8 +5,7 @@ import com.learn.api.client.ApiClientRequests;
 import com.learn.api.constants.ApiEndpointsContants;
 import com.learn.api.payload.Booking;
 import com.learn.api.payload.BookingDates;
-import com.learn.api.payload.BookingRequestPayloadUsingPOJO;
-import com.learn.api.payload.BookingResponse;
+import com.learn.api.payload.CreateBookingResponse;
 import com.learn.api.utilities.ApiResponseValidator;
 import io.restassured.response.Response;
 import org.testng.Assert;
@@ -23,12 +22,12 @@ public class BookingPostTest extends BaseTest {
                 booking,
                 ApiEndpointsContants.POST_BOOKING);
 
-        BookingResponse bookingResponse = response.as(BookingResponse.class);
+        CreateBookingResponse bookingResponse = response.as(CreateBookingResponse.class);
         ApiResponseValidator.validateResponseStatusCode(
                 response,
                 200
         );
-        Assert.assertNotNull(bookingResponse.getBookingid(),
+        Assert.assertTrue(bookingResponse.getBookingid()>0,
                 "Booking id is not created successfully");
 
         //validate the field bookingid is present in the response body
@@ -36,14 +35,18 @@ public class BookingPostTest extends BaseTest {
         Assert.assertTrue(bookingResponse.getBookingid()>0,
                 "Booking id is not created successfully");
 
-        //Validate the field firstname
+        //Validate the field firstname using jsonPath
         Assert.assertEquals(response.jsonPath().getString("booking.firstname"), booking.getFirstname(),
                 "Firstname is not matching with the expected value");
+        //Validate the field firstname using POJO
         Assert.assertEquals(bookingResponse.getBooking().getFirstname(), booking.getFirstname(),
                 "Firstname is not matching with the expected value");
 
-        //Validate the field lastname
+        //Validate the field lastname using jsonPath
         Assert.assertEquals(response.jsonPath().getString("booking.lastname"), booking.getLastname(),
+                "Lastname is not matching with the expected value");
+        //Validate the field lastname using POJO
+        Assert.assertEquals(bookingResponse.getBooking().getLastname(), booking.getLastname(),
                 "Lastname is not matching with the expected value");
 
         //Validate the field totalprice
