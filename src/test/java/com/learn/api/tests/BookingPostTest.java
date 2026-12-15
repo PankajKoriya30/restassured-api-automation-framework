@@ -1,7 +1,7 @@
 package com.learn.api.tests;
 
 import com.learn.api.base.BaseTest;
-import com.learn.api.client.ApiClientRequests;
+import com.learn.api.utils.ApiClientRequests;
 import com.learn.api.constants.ApiEndpointsContants;
 import com.learn.api.payload.Booking;
 import com.learn.api.payload.BookingDates;

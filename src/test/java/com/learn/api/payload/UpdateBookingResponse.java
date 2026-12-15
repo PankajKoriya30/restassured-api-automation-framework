@@ -4,6 +4,9 @@ public class UpdateBookingResponse {
 
     private Booking booking;
 
+    public UpdateBookingResponse() {
+    }
+
     public Booking getBooking() {
         return booking;
     }

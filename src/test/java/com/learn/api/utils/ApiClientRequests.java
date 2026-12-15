@@ -1,4 +1,4 @@
-package com.learn.api.client;
+package com.learn.api.utils;
 
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
