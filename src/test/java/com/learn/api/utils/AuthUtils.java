@@ -22,8 +22,5 @@ public class AuthUtils extends BaseTest {
 
         GenerateTokenResponse generateTokenResponse = response.as(GenerateTokenResponse.class);
         return generateTokenResponse.getToken();
-
-
-
     }
 }

@@ -55,9 +55,11 @@ public class ApiClientRequests {
     // Patch Request
     public static Response patch(RequestSpecification requestSpecification,
                                Object requestBody,
-                               String endpoint) {
+                               String endpoint,
+                                 String authToken) {
         return RestAssured.given()
                 .spec(requestSpecification)
+                .header("Cookie", "token=" + authToken)
                 .body(requestBody)
                 .when()
                 .patch(endpoint);
