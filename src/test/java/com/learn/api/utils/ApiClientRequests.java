@@ -45,9 +45,11 @@ public class ApiClientRequests {
 
     //Delete Request
     public static Response delete(RequestSpecification requestSpecification,
-                              String endpoint){
+                              String endpoint,
+                                  String authToken){
         return RestAssured.given()
                 .spec(requestSpecification)
+                .header("Cookie", "token=" +authToken)
                 .when()
                 .delete(endpoint);
     }
